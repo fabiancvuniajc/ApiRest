@@ -7,6 +7,8 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/v1/categories")
 @Tag(name = "categories", description = "Endpoint para administrar categorías")
@@ -27,7 +29,7 @@ public class CategoryController {
     }
 
     @GetMapping
-    public ResponseEntity<?> obtenerCategorias() {
+    public ResponseEntity<List<CategoryResponse>> obtenerCategorias() {
         return ResponseEntity.ok(categoryService.obtenerCategorias());
     }
 

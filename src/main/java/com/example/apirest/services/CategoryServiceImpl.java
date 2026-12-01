@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -21,13 +22,16 @@ public class CategoryServiceImpl implements CategoryService {
     @Override
     public CategoryResponse crearCategoria(String nombre, String descripcion) {
 
-        Category category = new Category();
-        category.setNombre(nombre);
-        category.setDescripcion(descripcion);
+        Optional<Category> verify = categoryJpaRepository.findByNombre(nombre);
 
-        categoryJpaRepository.save(category);
-
-        return mapToCategoryResponse(category);
+        if(verify.isEmpty()){
+            Category category = new Category();
+            category.setNombre(nombre);
+            category.setDescripcion(descripcion);
+            categoryJpaRepository.save(category);
+            return mapToCategoryResponse(category);
+        }
+        return mapToCategoryResponse(verify.get());
     }
 
     @Override
